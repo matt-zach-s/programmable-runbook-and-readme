@@ -115,7 +115,3 @@ aws --region {{ .nuon.install_stack.outputs.region }} \
 <summary>.nuon.components</summary>
 <pre>{{ toPrettyJson .nuon.components }}</pre>
 </details>
-
-## Cost estimate
-
-Running this app in your environment will cost around $2/day.
