@@ -1,7 +1,7 @@
 [[role]]
-name                 = "nuon-eks-runbooks-demo-{{.nuon.install.id}}"
-description          = "Break Glass Role for Nuon EKS Runbooks & READMEs Demo Install {{.nuon.install.id}}"
-display_name         = "EKS Runbooks & READMEs Demo {{.nuon.install.id}}"
+name                 = "nuon-programmable-runbook-{{.nuon.install.id}}"
+description          = "Break Glass Role for Programmable Runbook & README Demo Install {{.nuon.install.id}}"
+display_name         = "Programmable Runbook & README {{.nuon.install.id}}"
 permissions_boundary = ""
 
 [[role.policies]]

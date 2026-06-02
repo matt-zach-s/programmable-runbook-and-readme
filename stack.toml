@@ -1,5 +1,5 @@
 type        = "aws-cloudformation"
-name        = "nuon-eks-runbooks-readmes-{{.nuon.install.id}}"
+name        = "nuon-programmable-runbook-readme-{{.nuon.install.id}}"
 description = "QuickLink to install runner: Install {{.nuon.install.id}}"
 
 # nested stack

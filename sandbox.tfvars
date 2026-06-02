@@ -18,7 +18,7 @@ maintenance_role_eks_access_entry_policy_associations = {
 additional_namespaces = ["whoami"]
 
 additional_tags = {
-  "app.nuon.co/name": "eks-runbooks-readmes-demo"
+  "app.nuon.co/name": "programmable-runbook-and-readme"
 }
 
 eks_compute_config = {

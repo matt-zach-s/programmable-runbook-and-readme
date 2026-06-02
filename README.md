@@ -1,4 +1,4 @@
-# eks-runbooks-readmes-demo
+# programmable-runbook-and-readme
 
 A standalone [Nuon](https://nuon.co) app config that deploys
 [`traefik/whoami`](https://hub.docker.com/r/traefik/whoami) onto **AWS EKS (Auto
@@ -19,12 +19,12 @@ is self-hosted in this repo.
 > [!NOTE]
 > The Nuon **app name must equal this directory name** (`nuon sync` uses the
 > directory name to find the app). Keep the directory named
-> `eks-runbooks-readmes-demo`.
+> `programmable-runbook-and-readme`.
 
 ## What's in here
 
 ```
-eks-runbooks-readmes-demo/
+programmable-runbook-and-readme/
 ├── metadata.toml          # app metadata; readme = ./app-readme.md
 ├── app-readme.md          # per-install rendered README (templated, embeds runbooks)
 ├── inputs.toml            # whoami name + subdomain inputs
@@ -90,8 +90,8 @@ READMEs guide: `docs/guides/using-readmes.mdx` in `nuonco/nuon`.
 nuon auth login
 
 # Create the app in the control plane, then sync this config.
-# The app name is taken from the directory name (eks-runbooks-readmes-demo).
-nuon apps create --name eks-runbooks-readmes-demo   # first time only
+# The app name is taken from the directory name (programmable-runbook-and-readme).
+nuon apps create --name programmable-runbook-and-readme   # first time only
 nuon sync                                            # run from inside this directory
 ```
 
@@ -111,5 +111,5 @@ nuon runbooks --install-id <install-id>
 ## Push to your own GitHub
 
 ```bash
-gh repo create <account>/eks-runbooks-readmes-demo --public --source=. --push
+gh repo create <account>/programmable-runbook-and-readme --public --source=. --push
 ```
