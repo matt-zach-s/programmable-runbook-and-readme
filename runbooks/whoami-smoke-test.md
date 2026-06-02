@@ -6,10 +6,11 @@ traffic over HTTPS.
 ## Target
 
 {{ if and .nuon.sandbox.populated .nuon.sandbox.outputs }}
+{{ $sub := "whoami" }}{{ with .nuon.inputs }}{{ with .inputs }}{{ with .subdomain }}{{ $sub = . }}{{ end }}{{ end }}{{ end }}
 
 <nuon-group gap="8" align="center">
   <nuon-badge theme="info" variant="code">GET</nuon-badge>
-  <nuon-badge theme="default" variant="code">https://{{ .nuon.inputs.inputs.subdomain }}.{{ .nuon.sandbox.outputs.nuon_dns.public_domain.name }}/</nuon-badge>
+  <nuon-badge theme="default" variant="code">https://{{ $sub }}.{{ .nuon.sandbox.outputs.nuon_dns.public_domain.name }}/</nuon-badge>
 </nuon-group>
 
 {{ else }}

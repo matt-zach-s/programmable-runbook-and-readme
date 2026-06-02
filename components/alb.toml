@@ -12,7 +12,7 @@ directory = "aws/alb"
 
 [values]
 domain_certificate = "{{ .nuon.components.certificate.outputs.public_domain_certificate_arn }}"
-domain             = "{{ .nuon.inputs.inputs.subdomain }}.{{ .nuon.install.sandbox.outputs.nuon_dns.public_domain.name }}"
+domain             = '{{ $sub := "whoami" }}{{ with .nuon.inputs }}{{ with .inputs }}{{ with .subdomain }}{{ $sub = . }}{{ end }}{{ end }}{{ end }}{{ $sub }}.{{ .nuon.install.sandbox.outputs.nuon_dns.public_domain.name }}'
 https_port         = "443"
 service_name       = "whoami"
 service_port       = "80"

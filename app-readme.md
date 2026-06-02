@@ -27,10 +27,11 @@ install's workflow history — see the **Runbooks** tab for the full log.
 ## Application
 
 {{ if and .nuon.sandbox.populated .nuon.sandbox.outputs }}
+{{ $sub := "whoami" }}{{ with .nuon.inputs }}{{ with .inputs }}{{ with .subdomain }}{{ $sub = . }}{{ end }}{{ end }}{{ end }}
 
 | Service | URL |
 | ------- | --- |
-| whoami  | [{{ .nuon.inputs.inputs.subdomain }}.{{ .nuon.sandbox.outputs.nuon_dns.public_domain.name }}](https://{{ .nuon.inputs.inputs.subdomain }}.{{ .nuon.sandbox.outputs.nuon_dns.public_domain.name }}) |
+| whoami  | [{{ $sub }}.{{ .nuon.sandbox.outputs.nuon_dns.public_domain.name }}](https://{{ $sub }}.{{ .nuon.sandbox.outputs.nuon_dns.public_domain.name }}) |
 
 {{ else }} Results will be visible after the sandbox is deployed. {{ end }}
 
