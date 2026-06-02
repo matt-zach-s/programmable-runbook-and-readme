@@ -14,11 +14,11 @@
 
 ## Current component status
 
-{{ if .nuon.components.populated }}
+{{ if .nuon.components }}
 
 | Component | Status |
 |-----------|--------|
-{{- range $name, $component := .nuon.components.components }}
+{{- range $name, $component := .nuon.components }}
 | `{{ $name }}` | `{{ $component.status }}` |
 {{- end }}
 

@@ -37,13 +37,13 @@ install's workflow history — see the **Runbooks** tab for the full log.
 
 ## Components
 
-{{ if .nuon.components.populated }}
+{{ if .nuon.components }}
 
 This install is running the following app components.
 
 | Component | Status |
 |-----------|--------|
-{{- range $name, $component := .nuon.components.components }}
+{{- range $name, $component := .nuon.components }}
 | `{{ $name }}` | `{{ $component.status }}` |
 {{- end }}
 
