@@ -35,8 +35,8 @@ programmable-runbook-and-readme/
 ├── components/            # whoami (manifest), application_load_balancer (helm), certificate (tf)
 ├── actions/               # deployments_restart, simple_demonstration
 ├── runbooks/              # ← the runbooks demo
-│   ├── whoami-upgrade.toml + whoami-upgrade.md
-│   └── whoami-smoke-test.toml + whoami-smoke-test.md
+│   ├── restart-and-verify.toml + restart-and-verify.md
+│   └── whoami-smoke-test.toml   + whoami-smoke-test.md
 ├── permissions.toml + permissions/   # provision / maintenance / deprovision roles
 ├── policies.toml + policies/         # OPA-style cluster guardrails
 ├── break_glass.toml                  # break-glass role
@@ -47,16 +47,18 @@ programmable-runbook-and-readme/
 
 Both runbooks reference only components/actions that exist in this config.
 
-### `whoami-upgrade` — multi-step rollout
+### `restart-and-verify` — the on-call restart, encoded (premier example)
 
 | Step | Type | What it does |
 |------|------|--------------|
-| `deploy-stack` | `deploy` | Deploys `application_load_balancer` with `deploy_dependencies = true`, so `certificate` and `whoami` are deployed first, in dependency order. |
-| `restart-deployments` | `action` | Runs the existing **`deployments_restart`** action to roll the `whoami` Deployment. |
+| `restart` | `action` | Runs the existing **`deployments_restart`** action (`kubectl rollout restart`) to roll the `whoami` Deployment. |
+| `verify` | `action` | An **inline** `command` that `curl`s the live whoami URL (templated from the `subdomain` input + sandbox DNS), retrying until it returns a healthy status. |
 
-Demonstrates a `deploy` step (with transitive dependencies) followed by an
-`action` step that references an **existing** action. Has its own templated
-README ([`runbooks/whoami-upgrade.md`](./runbooks/whoami-upgrade.md)).
+The everyday on-call procedure — _restart the wedged service, confirm it's
+serving again_ — as one named, recorded, re-runnable artifact. Both steps run
+every time (no no-op skips), composing an **existing** action with an **inline**
+check. Has its own templated README
+([`runbooks/restart-and-verify.md`](./runbooks/restart-and-verify.md)).
 
 ### `whoami-smoke-test` — inline ad-hoc action
 
@@ -100,7 +102,7 @@ Then, in the [dashboard](https://app.nuon.co/):
 1. Create an install of the app and let the sandbox/runner provision.
 2. Open the install's **Overview** — the rendered app README appears, with the
    two runbooks embedded as runnable cards.
-3. Open the **Runbooks** tab and run `whoami-upgrade`, then `whoami-smoke-test`.
+3. Open the **Runbooks** tab and run `restart-and-verify`, then `whoami-smoke-test`.
 
 Or run a runbook from the CLI:
 

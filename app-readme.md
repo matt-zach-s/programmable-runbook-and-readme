@@ -21,7 +21,7 @@ This README is rendered per-install. The values below are pulled live for instal
 Run these procedures against this install on demand. Each run is recorded in the
 install's workflow history — see the **Runbooks** tab for the full log.
 
-<nuon-run-runbook name="whoami-upgrade"></nuon-run-runbook>
+<nuon-run-runbook name="restart-and-verify"></nuon-run-runbook>
 <nuon-run-runbook name="whoami-smoke-test"></nuon-run-runbook>
 
 ## Application
@@ -49,7 +49,7 @@ This install is running the following app components.
 
 {{ else }}
 
-__No app components are active in this install. Run the **whoami-upgrade** runbook above (or "Deploy Components") to deploy them.__
+__No app components are active in this install yet.__
 
 {{ end }}
 
